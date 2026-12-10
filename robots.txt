@@ -1,0 +1,30 @@
+# Global Pilgrim Group — robots.txt
+# Owner: Olawale Abdul-ganiyu Adeshina · 09030277275
+
+User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /manifest.json
+Allow: /css/
+Allow: /assets/
+
+# Private application surfaces — never index
+Disallow: /js/
+Disallow: /#admin
+Disallow: /#approvals
+Disallow: /#ledger
+Disallow: /#security
+Disallow: /#settings
+Disallow: /#register
+
+# Aggressive scrapers
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+Sitemap: https://globalpilgrim.pages.dev/sitemap.xml

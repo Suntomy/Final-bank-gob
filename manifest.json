@@ -1,0 +1,78 @@
+{
+  "name": "Global Pilgrim — Ecosystem & Bank",
+  "short_name": "Global Pilgrim",
+  "description": "Global Pilgrim Group — Bank, Trading, Crypto, Mining and Security Terminal. Innovating for a Better Tomorrow.",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#04101f",
+  "theme_color": "#04101f",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["finance", "business", "productivity"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Customer Dashboard",
+      "short_name": "Dashboard",
+      "url": "./index.html#dashboard",
+      "description": "Balances, wallets and recent activity"
+    },
+    {
+      "name": "Trading Terminal",
+      "short_name": "Trading",
+      "url": "./index.html#trading",
+      "description": "MT4 / MT5 / Max terminals and the human-sense robot"
+    },
+    {
+      "name": "Security Terminal",
+      "short_name": "Security",
+      "url": "./index.html#security",
+      "description": "Live camera, map and network intelligence"
+    },
+    {
+      "name": "Administrator",
+      "short_name": "Admin",
+      "url": "./index.html#admin",
+      "description": "Approvals, ledger and customer control"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "assets/owner-portrait.jpg",
+      "sizes": "1080x1350",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Global Pilgrim Group — Innovating for a Better Tomorrow"
+    }
+  ]
+}
