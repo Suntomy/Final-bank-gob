@@ -1,0 +1,1 @@
+Result: JS result: {"dev":"Linux","serial":"GP-SN-707826-3457","ip":"159.223.205.109"}

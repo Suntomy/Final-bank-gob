@@ -1,0 +1,4 @@
+34:      '<div class="grid g2 mt-s"><button class="btn btn-green" id="ord-buy">▲ BUY</button>' +
+35:      '<button class="btn btn-danger" id="ord-sell">▼ SELL</button></div>' +
+68:    const diff = t.side === 'BUY' ? inst.px - t.entry : t.entry - inst.px;
+71:      '<td><span class="chip ' + (t.side === 'BUY' ? 'chip-ok' : 'chip-err') + '">' + t.side + '</span></td>' +

@@ -1,0 +1,10 @@
+282:  /* ------------------------------------------------------ customer login */
+283:  Auth.renderCustomer = function () {
+295:      '<div class="auth-foot">Demo customer: <b>chinedu.okafor@gmail.com</b> · Pilgrim@2026 · PIN 1234</div>'
+305:      if (!u) return GP.toast('No customer account matches those details', 'err');
+309:      GP.login({ role: 'customer', userId: u.id, name: u.name, ts: Date.now(), device: GP.device });
+327:    if (s && s.role === 'customer') { if (global.App) global.App.enter(); return; }
+--- main.js ---
+52:    admin: ['Admin Console', 'Customer and account control'],
+75:      '<div class="tiny muted" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (isOwner ? 'Founder & Group CEO' : 'Customer') + '</div></div>' +
+93:      '<div class="tiny muted">' + (GP.session.role === 'owner' ? 'Master' : 'Customer') + '</div></div></div>' +

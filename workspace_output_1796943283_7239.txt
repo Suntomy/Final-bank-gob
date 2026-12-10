@@ -1,0 +1,11 @@
+10:  const SESSION_KEY = 'gp_session_v1';
+184:      const raw = localStorage.getItem(STORE_KEY);
+190:    try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+194:    localStorage.removeItem(STORE_KEY);
+195:    localStorage.removeItem(SESSION_KEY);
+479:  /* --------------------------------------------------------------- SESSION */
+530:      sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+531:      localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+535:        const raw = sessionStorage.getItem(SESSION_KEY) || localStorage.getItem(SESSION_KEY);
+542:      sessionStorage.removeItem(SESSION_KEY);
+543:      localStorage.removeItem(SESSION_KEY);

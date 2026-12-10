@@ -1,0 +1,45 @@
+      '</div></div>' +
+
+      '<div class="grid g2 mt">' +
+      '<div class="card"><div class="card-h"><div><h3>Live Geolocation</h3><div class="sub" id="geo-sub">Locating…</div></div>' +
+      '<button class="btn btn-ghost btn-sm" id="geo-btn">Refresh</button></div>' +
+      '<div id="map"></div>' +
+      '<div class="kv mt"><span class="k">Street / House</span><span class="v" id="geo-street">—</span></div>' +
+      '<div class="kv"><span class="k">City / State</span><span class="v" id="geo-city">—</span></div>' +
+      '<div class="kv"><span class="k">Country</span><span class="v" id="geo-country">—</span></div>' +
+      '<div class="kv"><span class="k">Coordinates</span><span class="v mono" id="geo-coord">—</span></div>' +
+      '<div class="kv"><span class="k">ISP / Org</span><span class="v" id="geo-isp">—</span></div></div>' +
+
+      '<div class="card"><div class="card-h"><div><h3>Network Presence</h3><div class="sub">Who is on the network right now</div></div>' +
+      '<span class="chip chip-ok" id="net-count">0 online</span></div>' +
+      '<div id="net-list" style="max-height:230px;overflow:auto"></div>' +
+      '<div class="alert alert-info mt">Nearby network cameras and access points are signalled through the same mesh. Only devices that consent appear here.</div></div></div>' +
+
+      '<div class="card mt"><div class="card-h"><div><h3>Command Terminal</h3><div class="sub">Type <span class="mono gold">help</span> for commands</div></div>' +
+      '<span class="chip chip-info">xterm-style</span></div>' +
+      '<div class="term" id="term"><div class="ln"><span class="p">GP-SENTINEL</span> secure shell ready. Authorised operator: ' + esc(GP.OWNER.name) + '</div></div>' +
+      '<div class="row mt-s"><span class="mono green">gp@sentinel:~$</span><input id="term-in" autocomplete="off" placeholder="type a command…"></div></div>' +
+
+      '<div class="card mt"><div class="card-h"><div><h3>Live Search</h3><div class="sub">Search the network before terminal login</div></div></div>' +
+      '<div class="row"><input class="input" id="sec-search" placeholder="Search customers, accounts, IPs, devices, transactions…"><button class="btn btn-gold" id="sec-search-go">Search</button></div>' +
+      '<div id="sec-results" class="mt"></div></div>';
+  };
+
+  /* --------------------------------------------------------------- MEDIA */
+  V.media = function () {
+    const items = [
+      { id: 'tv', ico: '📺', name: 'Global TV', desc: 'Live HLS channels · 40+ international' },
+      { id: 'radio', ico: '📻', name: 'Global Radio', desc: 'Streaming audio · news, music, talk' },
+      { id: 'movie', ico: '🎬', name: 'Movie Box', desc: 'TMDB catalogue · trailers & metadata' },
+      { id: 'call', ico: '📞', name: 'Secure Calls', desc: 'WebRTC / Agora video conferencing' },
+      { id: 'search', ico: '🔎', name: 'Global Search', desc: 'Google Programmable Search' },
+      { id: 'ads', ico: '📢', name: 'Ad Manager', desc: 'AdSense placements & monetisation' }
+    ];
+    return '<div class="section-title">Media &amp; Search Windows</div>' +
+      '<div class="alert alert-info"><div>Every window is draggable, resizable, minimisable and maximisable. Open as many as you need — they float above the workspace.</div></div>' +
+      '<div class="module-grid mt">' + items.map(i =>
+        '<div class="module-card" data-win="' + i.id + '"><div class="mc-ico">' + i.ico + '</div>' +
+        '<h3>' + i.name + '</h3><p>' + i.desc + '</p><div class="mc-foot">Open window →</div></div>').join('') + '</div>' +
+      '<div class="card mt"><div class="card-h"><h3>Open Windows</h3><button class="btn btn-ghost btn-sm" id="win-close-all">Close all</button></div>' +
+      '<div id="win-list"><div class="empty"><div class="ic">🪟</div>No windows open</div></div></div>';
+  };

@@ -1,0 +1,45 @@
+total 1328
+drwxr-xr-x 12 user user   4096 Dec 10 22:42 .
+drwxr-xr-x 20 root root   4096 Nov 20 19:51 ..
+drwxr-xr-x  4 user user   4096 Nov 20 03:29 .agent_hooks
+drwxr-xr-x 10 root root   4096 Dec 10 22:39 .browser_data
+drwxr-xr-x  3 root root   4096 Nov 20 19:49 .psiphon_data
+drwxr-xr-x  2 root root   4096 Dec 10 22:51 .screenshots
+-rw-r--r--  1 root root 267461 Dec 10 22:36 .trashed-1798963230-Screenshot_2026-12-04-08-59-22-471_com.adobe.reader.jpg
+-rw-r--r--  1 root root 470539 Dec 10 22:36 .trashed-1799319095-Screenshot_2026-12-08-11-50-45-851_com.openai.chatgpt.jpg
+-rw-r--r--  1 root root 541881 Dec 10 22:36 .trashed-1799398486-Screenshot_2026-12-09-09-54-05-944_com.openai.chatgpt.jpg
+drwxr-xr-x  2 root root   4096 Dec 10 22:41 assets
+drwxr-xr-x  2 root root   4096 Dec 10 22:37 css
+-rw-r--r--  1 root root   3237 Dec 10 22:40 index.html
+drwxr-xr-x  2 root root   4096 Dec 10 22:40 js
+-rw-r--r--  1 root root   2116 Dec 10 22:40 manifest.json
+drwxr-xr-x  2 root root   4096 Dec 10 22:51 outputs
+-rw-r--r--  1 root root    552 Dec 10 22:40 robots.txt
+-rw-r--r--  1 root root    909 Dec 10 22:40 sitemap.xml
+drwxr-xr-x  2 root root   4096 Dec 10 22:40 summarized_conversations
+-rw-r--r--  1 root root   3801 Dec 10 22:40 sw.js
+-rw-r--r--  1 root root   1951 Dec 10 22:37 todo.md
+drwxr-xr-x  2 root root   4096 Dec 10 22:40 tools
+---
+-rw-r--r--  1 root root 214672 Dec 10 22:48 step_064.png
+-rw-r--r--  1 root root 351847 Dec 10 22:48 step_065.png
+-rw-r--r--  1 root root 220998 Dec 10 22:48 step_066.png
+-rw-r--r--  1 root root 221018 Dec 10 22:48 step_067.png
+-rw-r--r--  1 root root 221001 Dec 10 22:48 step_068.png
+-rw-r--r--  1 root root 251621 Dec 10 22:49 step_069.png
+-rw-r--r--  1 root root 456107 Dec 10 22:49 step_070.png
+-rw-r--r--  1 root root 456128 Dec 10 22:49 step_071.png
+-rw-r--r--  1 root root 456123 Dec 10 22:50 step_072.png
+-rw-r--r--  1 root root 351016 Dec 10 22:50 step_073.png
+-rw-r--r--  1 root root 221111 Dec 10 22:50 step_074.png
+-rw-r--r--  1 root root 448819 Dec 10 22:50 step_075.png
+-rw-r--r--  1 root root 448800 Dec 10 22:50 step_076.png
+-rw-r--r--  1 root root 302203 Dec 10 22:50 step_077.png
+-rw-r--r--  1 root root 302221 Dec 10 22:50 step_078.png
+-rw-r--r--  1 root root 232016 Dec 10 22:51 step_079.png
+-rw-r--r--  1 root root 232030 Dec 10 22:51 step_080.png
+-rw-r--r--  1 root root 280546 Dec 10 22:51 step_081.png
+-rw-r--r--  1 root root 280558 Dec 10 22:51 step_082.png
+-rw-r--r--  1 root root 278470 Dec 10 22:44 trading.png
+---
+200

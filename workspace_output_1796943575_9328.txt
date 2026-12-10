@@ -1,0 +1,49 @@
+# Global Pilgrim Ecosystem — Build Plan
+
+## 1. Foundation
+- [ ] Copy owner portrait + TIN certificate into `assets/`
+- [ ] Create `todo.md`
+- [ ] Write `css/styles.css` (design system: navy/gold, responsive, print)
+
+## 2. Core Engine (pure browser JS — no Node, no Monnify)
+- [ ] `js/core.js` — store, seed data, utils, double-entry ledger, COA
+- [ ] `js/auth.js` — Google Identity + real TOTP (Web Crypto) + intrusion alarm
+- [ ] `js/notify.js` — Termii SMS + EmailJS alert engine
+
+## 3. Banking Component (complete)
+- [ ] Accounts (10-digit), multi-currency sub-wallets
+- [ ] Transfers: internal / NIBSS-NUBAN / SWIFT-IBAN-SEPA
+- [ ] Full bank directories (CBN, NIP, MFB/PSB, correspondent banks)
+- [ ] Deposit + payment methods incl. Nova Bank card 5078860000000007476
+- [ ] Approvals queue (every inbound payment approved before credit)
+- [ ] Admin: freeze / credit / debit / create account / ledger view
+
+## 4. Trading
+- [ ] MT4 / MT5 / Max terminal selector
+- [ ] Human-sense 6-second momentum robot (auto buy/sell, profit sweep, 24/7)
+- [ ] Manual / Auto / Robot modes, instant close, scheduled close
+- [ ] Trading API Integration Manager (all providers + add-more room)
+
+## 5. Crypto + Mining
+- [ ] Wallet generate, folders, $100 admin credit per wallet
+- [ ] Send / receive / convert crypto↔cash↔bank↔wallet
+
+## 6. Security Terminal
+- [ ] HD camera feed, snapshot, playback
+- [ ] Live map (Leaflet/OSM), device/OS/IP/network/geo
+- [ ] Voice read-out, zoom, live search, TOTP gate, intrusion alarm
+
+## 7. Media & Search Window Manager
+- [ ] Draggable/resizable windows: TV, Radio, Movie Box, Calls, Search, AdSense
+
+## 8. Pages
+- [ ] Master cover (Google + TOTP)
+- [ ] Module cover pages
+- [ ] Registration (KYC uploads, 5MB)
+- [ ] Customer dashboard
+- [ ] Administrator dashboard
+
+## 9. PWA + Delivery
+- [ ] `manifest.json`, `sw.js`, `robots.txt`, `sitemap.xml`
+- [ ] `index.html` shell
+- [ ] Test in browser, deploy, deliver

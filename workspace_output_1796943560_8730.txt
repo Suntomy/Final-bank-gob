@@ -1,0 +1,17 @@
+@media(max-width:900px){
+  #app.active{grid-template-columns:1fr}
+  .sidebar{position:fixed;inset:0 auto 0 0;width:250px;z-index:90;transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:none;box-shadow:0 0 60px #000}
+  .mob-toggle{display:grid}
+  .content{padding:16px}
+  .hero .bal{font-size:30px}
+  .topbar{padding:0 14px}
+}
+
+/* Print */
+@media print{
+  body{background:#fff;color:#000}
+  .sidebar,.topbar,.win,#toasts{display:none!important}
+  .content{overflow:visible;padding:0}
+  .card{border:1px solid #ccc;box-shadow:none;background:#fff;color:#000}
+}

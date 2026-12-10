@@ -1,0 +1,2 @@
+js/modules.js:899:      if (!GP.serial) GP.serial = 'GP-SN-' + (GP.OWNER.tin || '').slice(-6) + '-' + String(Date.now()).slice(-4);
+js/views2.js:195:      '<div class="kv"><span class="k">Serial / PIN</span><span class="v mono">' + esc(GP.serial || 'GP-SN-PENDING') + '</span></div>' +

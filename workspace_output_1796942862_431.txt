@@ -1,0 +1,21 @@
+
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+    return {
+      os, browser, type,
+      screen: screen.width + '×' + screen.height,
+      cores: navigator.hardwareConcurrency || '—',
+      memory: navigator.deviceMemory ? navigator.deviceMemory + ' GB' : '—',
+      network: conn.effectiveType ? conn.effectiveType.toUpperCase() : 'Unknown',
+      downlink: conn.downlink ? conn.downlink + ' Mbps' : '—',
+      platform: navigator.platform || '—',
+      lang: navigator.language,
+      tz: Intl.DateTimeFormat().resolvedOptions().timeZone
+    };
+  }
+
+  async function fetchIP() {
+    try {
+      const r = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+      if (!r.ok) throw 0;
+      const d = await r.json();
+      GP.ip = d.ip || GP.ip;

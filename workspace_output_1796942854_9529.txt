@@ -1,0 +1,41 @@
+
+      '<div class="card mt"><div class="card-h"><h3>Proof of Ownership</h3></div>' +
+      '<p class="sm muted" style="line-height:1.7">Every address is derived inside your browser from a Global Pilgrim deterministic seed and stamped with a signed ownership record. The address remains fully usable in MetaMask, Trust Wallet, Ledger, Binance or any exchange — for any currency or crypto — while the provenance record stays with Global Pilgrim.</p>' +
+      '<button class="btn btn-ghost btn-sm mt" id="mn-proof">⬇ Export Ownership Certificate (JSON)</button></div>';
+  };
+
+  /* ---------------------------------------------------- SECURITY TERMINAL */
+  V.security = function () {
+    const d = GP.deviceInfo || {};
+    return '<div class="section-title">Security Terminal</div>' +
+      '<div class="grid g-2-1">' +
+      '<div class="card"><div class="card-h"><div><h3>HD Live Camera</h3><div class="sub">Encrypted local stream · never uploaded</div></div>' +
+      '<span class="chip chip-err"><span class="rec-dot"></span> LIVE</span></div>' +
+      '<div class="cam-wrap"><video id="cam" autoplay playsinline muted></video>' +
+      '<div class="cam-overlay"></div>' +
+      '<div class="cam-badge"><span class="rec-dot"></span> REC</div>' +
+      '<div class="cam-meta" id="cam-meta">Initialising…</div></div>' +
+      '<div class="row wrap mt" style="gap:8px">' +
+      '<button class="btn btn-gold btn-sm" id="cam-start">▶ Start Feed</button>' +
+      '<button class="btn btn-ghost btn-sm" id="cam-shot">📸 Snapshot</button>' +
+      '<button class="btn btn-ghost btn-sm" id="cam-zoom">🔍 Zoom</button>' +
+      '<button class="btn btn-ghost btn-sm" id="cam-voice">🔊 Read Aloud</button>' +
+      '<button class="btn btn-danger btn-sm" id="cam-stop">■ Stop</button></div>' +
+      '<div id="cam-gallery" class="row wrap mt" style="gap:8px"></div></div>' +
+
+      '<div class="card"><div class="card-h"><h3>Device &amp; Network</h3></div>' +
+      '<div class="kv"><span class="k">Device</span><span class="v">' + esc(d.type || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">OS</span><span class="v">' + esc(d.os || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">Browser</span><span class="v">' + esc(d.browser || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">Screen</span><span class="v mono">' + esc(d.screen || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">CPU cores</span><span class="v">' + esc(d.cores || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">Memory</span><span class="v">' + esc(d.memory || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">Network</span><span class="v">' + esc(d.network || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">IP address</span><span class="v mono">' + esc(GP.ip) + '</span></div>' +
+      '<div class="kv"><span class="k">Timezone</span><span class="v">' + esc(d.tz || '—') + '</span></div>' +
+      '<div class="kv"><span class="k">Serial / PIN</span><span class="v mono">' + esc(GP.serial || 'GP-SN-PENDING') + '</span></div>' +
+      '</div></div>' +
+
+      '<div class="grid g2 mt">' +
+      '<div class="card"><div class="card-h"><div><h3>Live Geolocation</h3><div class="sub" id="geo-sub">Locating…</div></div>' +
+      '<button class="btn btn-ghost btn-sm" id="geo-btn">Refresh</button></div>' +

@@ -1,0 +1,35 @@
+15:  function detectDevice() {
+16-    const ua = navigator.userAgent;
+17-    let os = 'Unknown OS', browser = 'Browser', type = 'Desktop';
+18-    if (/Android/i.test(ua)) { os = 'Android ' + (ua.match(/Android\s([\d.]+)/) || [])[1] || ''; type = 'Mobile'; }
+19-    else if (/iPhone|iPad|iPod/i.test(ua)) { os = 'iOS ' + (ua.match(/OS\s([\d_]+)/) || [])[1]?.replace(/_/g, '.') || ''; type = 'Mobile'; }
+20-    else if (/Windows NT 10/i.test(ua)) os = 'Windows 10/11';
+21-    else if (/Windows NT/i.test(ua)) os = 'Windows';
+22-    else if (/Mac OS X/i.test(ua)) os = 'macOS';
+23-    else if (/Linux/i.test(ua)) os = 'Linux';
+24-
+25-    if (/Edg\//i.test(ua)) browser = 'Edge';
+26-    else if (/OPR\//i.test(ua)) browser = 'Opera';
+27-    else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+28-    else if (/Safari\//i.test(ua)) browser = 'Safari';
+29-    else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+30-
+31-    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection || {};
+32-    return {
+33-      os, browser, type,
+34-      screen: screen.width + '×' + screen.height,
+35-      cores: navigator.hardwareConcurrency || '—',
+--
+320:    GP.device = detectDevice();
+321-    const d = GP.device;
+322-    GP.device = d.browser + ' / ' + d.os + ' (' + d.type + ')';
+323-    fetchIP();
+324-    const s = GP.restore();
+325-    if (s && s.role === 'owner') { if (global.App) global.App.enter(); return; }
+326-    if (s && s.role === 'customer') { if (global.App) global.App.enter(); return; }
+327-    Auth.renderMaster();
+328-  };
+329-
+330-  global.Auth = Auth;
+331-})(window);
+-----

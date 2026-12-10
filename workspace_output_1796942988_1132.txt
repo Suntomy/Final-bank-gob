@@ -1,0 +1,31 @@
+    M._map = L.map(el, { zoomControl: true, attributionControl: false }).setView([lat, lon], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(M._map);
+    const icon = L.divIcon({
+      className: '',
+      html: '<div style="width:16px;height:16px;border-radius:50%;background:#d9ad50;box-shadow:0 0 0 6px rgba(217,173,80,.25),0 0 18px #d9ad50"></div>',
+      iconSize: [16, 16]
+    });
+    M._marker = L.marker([lat, lon], { icon }).addTo(M._map).bindPopup('<b>Global Pilgrim Node</b><br>' + esc(GP.ip));
+    M.mapReady = true;
+  };
+
+  M.geo = async function () {
+    const g = GP.geo || await global.Auth && null;
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v || '—'; };
+    const gg = GP.geo || { city: 'Lagos', region: 'Lagos', country: 'Nigeria', lat: 6.5244, lon: 3.3792, org: 'MTN Nigeria' };
+    set('geo-street', '14 Ekere Street, Ijesa');
+    set('geo-city', (gg.city || '') + ' / ' + (gg.region || ''));
+    set('geo-country', gg.country);
+    set('geo-coord', (gg.lat || 0).toFixed(4) + ', ' + (gg.lon || 0).toFixed(4));
+    set('geo-isp', gg.org);
+    const sub = document.getElementById('geo-sub');
+    if (sub) sub.textContent = 'Approximate · ' + (gg.city || 'Lagos');
+    M.initMap(gg.lat || 6.5244, gg.lon || 3.3792);
+  };
+
+  /* ----------------------------------------------------------- NETWORK */
+  M.network = function () {
+    const list = document.getElementById('net-list');
+    if (!list) return;
+    const users = GP.state.users.slice(0, 6);
+    const nodes = users.map((u, i) => ({

@@ -1,0 +1,5 @@
+238:@media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g-2-1,.g-1-2{grid-template-columns:1fr}}
+239:@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr}}
+436:@media(max-width:900px){
+447:@media print{
+--- responsive rules ---

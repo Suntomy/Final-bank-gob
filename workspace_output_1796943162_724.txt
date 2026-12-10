@@ -1,0 +1,5 @@
+crypto: step_084.png
+mining: step_086.png
+apis: step_088.png
+settings: step_090.png
+register: step_092.png

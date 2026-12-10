@@ -1,0 +1,25 @@
+      '<button class="btn btn-gold btn-block mt" id="c-go">Sign In</button>' +
+      '<div class="row between mt" style="font-size:11.5px">' +
+      '<a href="#" id="c-reg">Create an account</a>' +
+      '<a href="#" id="c-back">← Master console</a></div>' +
+      '<div class="auth-foot">Demo customer: <b>chinedu.okafor@gmail.com</b> · Pilgrim@2026 · PIN 1234</div>'
+    );
+
+    card.querySelector('#c-go').onclick = () => {
+      const id = card.querySelector('#c-id').value.trim().toLowerCase();
+      const pass = card.querySelector('#c-pass').value;
+      const pin = card.querySelector('#c-pin').value;
+      const u = GP.state.users.find(x =>
+        (x.email.toLowerCase() === id || x.phone === id || x.phone.replace(/^0/, '') === id.replace(/^0/, '')) &&
+        x.role !== 'owner');
+      if (!u) return GP.toast('No customer account matches those details', 'err');
+      if (u.password !== pass) { beep(); return GP.toast('Incorrect password', 'err'); }
+      if (u.pin !== pin) { beep(); return GP.toast('Incorrect transaction PIN', 'err'); }
+      if (u.status === 'suspended') return GP.toast('Account suspended — contact support', 'err');
+      GP.login({ role: 'customer', userId: u.id, name: u.name, ts: Date.now(), device: GP.device });
+      GP.audit('Customer session opened — ' + u.name);
+      GP.toast('Welcome, ' + u.name.split(' ')[0], 'ok');
+      if (global.App) global.App.enter();
+    };
+    card.querySelector('#c-reg').onclick = e => { e.preventDefault(); if (global.Views) global.Views.register(); };
+    card.querySelector('#c-back').onclick = e => { e.preventDefault(); Auth.renderMaster(); };

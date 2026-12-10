@@ -1,0 +1,53 @@
+total 1304
+drwxr-xr-x 10 user user   4096 Dec 10 22:40 .
+drwxr-xr-x 20 root root   4096 Nov 20 19:51 ..
+drwxr-xr-x  4 user user   4096 Nov 20 03:29 .agent_hooks
+drwxr-xr-x 10 root root   4096 Dec 10 22:39 .browser_data
+drwxr-xr-x  3 root root   4096 Nov 20 19:49 .psiphon_data
+-rw-r--r--  1 root root 267461 Dec 10 22:36 .trashed-1798963230-Screenshot_2026-12-04-08-59-22-471_com.adobe.reader.jpg
+-rw-r--r--  1 root root 470539 Dec 10 22:36 .trashed-1799319095-Screenshot_2026-12-08-11-50-45-851_com.openai.chatgpt.jpg
+-rw-r--r--  1 root root 541881 Dec 10 22:36 .trashed-1799398486-Screenshot_2026-12-09-09-54-05-944_com.openai.chatgpt.jpg
+drwxr-xr-x  2 root root   4096 Dec 10 22:37 assets
+drwxr-xr-x  2 root root   4096 Dec 10 22:37 css
+-rw-r--r--  1 root root   3237 Dec 10 22:40 index.html
+drwxr-xr-x  2 root root   4096 Dec 10 22:40 js
+drwxr-xr-x  2 root root   4096 Dec 10 22:40 outputs
+drwxr-xr-x  2 root root   4096 Dec 10 22:40 summarized_conversations
+-rw-r--r--  1 root root   1951 Dec 10 22:37 todo.md
+---
+/workspace/assets:
+total 1264
+drwxr-xr-x  2 root root   4096 Dec 10 22:37 .
+drwxr-xr-x 10 user user   4096 Dec 10 22:40 ..
+-rw-r--r--  1 root root 541881 Dec 10 22:37 owner-portrait-2.jpg
+-rw-r--r--  1 root root 470539 Dec 10 22:37 owner-portrait.jpg
+-rw-r--r--  1 root root 267461 Dec 10 22:37 owner-tin.jpg
+
+/workspace/css:
+total 32
+drwxr-xr-x  2 root root  4096 Dec 10 22:37 .
+drwxr-xr-x 10 user user  4096 Dec 10 22:40 ..
+-rw-r--r--  1 root root 22990 Dec 10 22:37 styles.css
+
+/workspace/js:
+total 220
+drwxr-xr-x  2 root root  4096 Dec 10 22:40 .
+drwxr-xr-x 10 user user  4096 Dec 10 22:40 ..
+-rw-r--r--  1 root root 17576 Dec 10 22:38 auth.js
+-rw-r--r--  1 root root 24871 Dec 10 22:38 core.js
+-rw-r--r--  1 root root  8892 Dec 10 22:40 main.js
+-rw-r--r--  1 root root 49488 Dec 10 22:39 modules.js
+-rw-r--r--  1 root root  5431 Dec 10 22:38 notify.js
+-rw-r--r--  1 root root 56835 Dec 10 22:39 views.js
+-rw-r--r--  1 root root 36094 Dec 10 22:39 views2.js
+---
+   331 /workspace/js/auth.js
+   551 /workspace/js/core.js
+   194 /workspace/js/main.js
+   949 /workspace/js/modules.js
+   116 /workspace/js/notify.js
+   834 /workspace/js/views.js
+   462 /workspace/js/views2.js
+   452 /workspace/css/styles.css
+    72 /workspace/index.html
+  3961 total

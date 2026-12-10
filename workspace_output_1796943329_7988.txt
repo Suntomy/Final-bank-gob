@@ -1,0 +1,8 @@
+  App.enter = function () {
+    const auth = document.getElementById('auth-screen');
+    if (auth) auth.style.display = 'none';
+    document.getElementById('app').classList.add('active');
+    App.route = 'dashboard';
+    App.render();
+    if (global.Modules) global.Modules.startMarket();
+  };

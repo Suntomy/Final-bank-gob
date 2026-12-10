@@ -1,0 +1,23 @@
+dist/assets/favicon-32.png
+dist/assets/icon-180.png
+dist/assets/icon-192.png
+dist/assets/icon-512.png
+dist/assets/icon-maskable-512.png
+dist/assets/owner-portrait-2.jpg
+dist/assets/owner-portrait.jpg
+dist/assets/owner-tin.jpg
+dist/css/styles.css
+dist/index.html
+dist/js/auth.js
+dist/js/core.js
+dist/js/main.js
+dist/js/modules.js
+dist/js/notify.js
+dist/js/views.js
+dist/js/views2.js
+dist/manifest.json
+dist/robots.txt
+dist/sitemap.xml
+dist/sw.js
+---
+1.7M	dist

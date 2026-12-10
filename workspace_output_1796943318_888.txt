@@ -1,0 +1,23 @@
+js/auth.js:283:  Auth.renderCustomer = function () {
+js/views2.js:422:    document.getElementById('r-back').onclick = e => { e.preventDefault(); global.Auth.renderCustomer(); };
+js/views2.js:454:      global.Auth.renderCustomer();
+---
+  /* ------------------------------------------------------ customer login */
+  Auth.renderCustomer = function () {
+    const card = shell(
+      brandHeader() +
+      '<div class="auth-title">Customer Sign In</div>' +
+      '<div class="auth-desc">Access your Global Pilgrim Bank accounts, wallets and trading desk.</div>' +
+      '<div class="field"><label>Email or Phone</label><input class="input" id="c-id" placeholder="you@email.com or 080…" autocomplete="username"></div>' +
+      '<div class="field"><label>Password</label><input class="input" id="c-pass" type="password" placeholder="••••••••" autocomplete="current-password"></div>' +
+      '<div class="field"><label>Transaction PIN (4 digits)</label><input class="input" id="c-pin" type="password" maxlength="4" inputmode="numeric" placeholder="••••"></div>' +
+      '<button class="btn btn-gold btn-block mt" id="c-go">Sign In</button>' +
+      '<div class="row between mt" style="font-size:11.5px">' +
+      '<a href="#" id="c-reg">Create an account</a>' +
+      '<a href="#" id="c-back">← Master console</a></div>' +
+      '<div class="auth-foot">Demo customer: <b>chinedu.okafor@gmail.com</b> · Pilgrim@2026 · PIN 1234</div>'
+    );
+
+    card.querySelector('#c-go').onclick = () => {
+      const id = card.querySelector('#c-id').value.trim().toLowerCase();
+      const pass = card.querySelector('#c-pass').value;

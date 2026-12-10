@@ -1,0 +1,9 @@
+11:  const TOTP_SECRET = 'GPILGRIMBANKPLC2';
+438:  function base32Decode(str) {
+452:  async function totp(secret, offset) {
+458:    const key = await crypto.subtle.importKey('raw', base32Decode(secret), { name: 'HMAC', hash: 'SHA-1' }, false, ['sign']);
+465:  async function verifyTotp(code) {
+469:      try { if (await totp(TOTP_SECRET, off) === c) return true; } catch (e) { }
+475:    return 'otpauth://totp/Global%20Pilgrim:Olawale%20Adeshina?secret=' + TOTP_SECRET +
+482:    TOTP_SECRET, BACKUP_KEY,
+487:    totp, verifyTotp, otpauthURI,

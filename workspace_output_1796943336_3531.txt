@@ -1,0 +1,51 @@
+  V.register = function () {
+    document.getElementById('auth-screen').style.display = 'flex';
+    document.getElementById('app').classList.remove('active');
+    const host = document.getElementById('auth-screen');
+    host.innerHTML =
+      '<div class="auth-card" style="width:min(720px,100%)">' +
+      '<div class="brand-mark"><div class="gp-logo">GP</div><div><div class="brand-name">GLOBAL PILGRIM</div><div class="brand-sub">Open a Bank Account</div></div></div>' +
+      '<div class="auth-title">Create your account</div>' +
+      '<div class="auth-desc">Takes about 4 minutes. Have your ID document and a selfie ready.</div>' +
+
+      '<div class="section-title">1 · Personal &amp; Contact</div>' +
+      '<div class="grid g2">' +
+      '<div class="field" style="margin-top:0"><label>First name</label><input class="input" id="r-first" placeholder="Jane"></div>' +
+      '<div class="field" style="margin-top:0"><label>Last name</label><input class="input" id="r-last" placeholder="Doe"></div>' +
+      '<div class="field" style="margin-top:0"><label>Email</label><input class="input" id="r-email" type="email" placeholder="jane@email.com"></div>' +
+      '<div class="field" style="margin-top:0"><label>Phone</label><input class="input" id="r-phone" placeholder="08012345678"></div>' +
+      '<div class="field" style="margin-top:0"><label>Date of birth</label><input class="input" id="r-dob" type="date"></div>' +
+      '<div class="field" style="margin-top:0"><label>Country</label><input class="input" id="r-country" value="Nigeria"></div>' +
+      '<div class="field" style="margin-top:0"><label>Password</label><input class="input" id="r-pass" type="password" placeholder="Min 8 characters"></div>' +
+      '<div class="field" style="margin-top:0"><label>Transaction PIN (4 digits)</label><input class="input" id="r-pin" maxlength="4" inputmode="numeric" placeholder="••••"></div>' +
+      '</div>' +
+
+      '<div class="section-title">2 · Identity Verification (KYC)</div>' +
+      '<div class="grid g2">' +
+      '<div class="field" style="margin-top:0"><label>Document type</label><select class="input" id="r-doctype"><option>National ID (NIN)</option><option>International Passport</option><option>Driver Licence</option><option>Voter Card</option></select></div>' +
+      '<div class="field" style="margin-top:0"><label>Document / serial number</label><input class="input" id="r-serial" placeholder="A01234567"></div>' +
+      '</div>' +
+      '<div class="grid g2 mt-s">' +
+      '<div><div class="drop" onclick="document.getElementById(\'r-idfile\').click()"><div class="ic">🪪</div><div class="t">Upload ID document</div><div class="s">JPG, PNG or PDF · max 5 MB</div></div>' +
+      '<input type="file" id="r-idfile" accept="image/*,.pdf" class="hidden"><img class="preview" id="r-idprev"></div>' +
+...
+        walletProvider: g('r-wallet'), walletAddress: g('r-address'),
+        photo: null, wallets: []
+      };
+      GP.state.users.push(u);
+      const a = GP.newAccount({ userId: u.id, currency: 'NGN', type: 'Current', balance: 0 });
+      GP.state.approvals.unshift({
+        id: GP.uid('APR'), ts: Date.now(), kind: 'KYC Verification', status: 'pending',
+        userId: u.id, userName: u.name, amount: 0, currency: 'NGN',
+        channel: 'Document Review', ref: GP.ref('APR'),
+        note: 'New registration — ' + (u.docType || 'ID') + ' ' + (u.docSerial || '') + ' · account ' + a.number
+      });
+      GP.save();
+      GP.audit('New customer registered — ' + u.name + ' · ' + a.number);
+      GP.toast('Account created! Your number is ' + a.number, 'ok');
+      global.Auth.renderCustomer();
+      setTimeout(() => {
+        document.getElementById('c-id').value = email;
+      }, 200);
+    };
+  };

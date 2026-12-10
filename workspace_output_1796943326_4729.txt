@@ -1,0 +1,2 @@
+patched master cover with customer entry points
+syntax OK

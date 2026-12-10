@@ -1,0 +1,11 @@
+js/auth.js:88:      '<div><b>IP:</b> ' + GP.esc(GP.ip) + '<br><b>Device:</b> ' + GP.esc(GP.device) + '<br><b>Time:</b> ' + GP.fmtDate(Date.now()) + '</div></div>' +
+js/auth.js:253:      GP.login({ role: 'owner', userId: GP.OWNER.id, name: GP.OWNER.name, ts: Date.now(), device: GP.device });
+js/auth.js:309:      GP.login({ role: 'customer', userId: u.id, name: u.name, ts: Date.now(), device: GP.device });
+js/auth.js:320:    GP.device = detectDevice();
+js/auth.js:321:    const d = GP.device;
+js/auth.js:322:    GP.device = d.browser + ' / ' + d.os + ' (' + d.type + ')';
+js/core.js:431:      action, ip: GP.ip || '102.89.34.117', device: GP.device || 'Browser'
+js/modules.js:359:    const d = GP.deviceInfo || {};
+js/modules.js:479:        out('IP: ' + GP.ip + '<br>ISP: ' + esc(g.org || '—') + '<br>Timezone: ' + esc((GP.deviceInfo || {}).tz || '—'));
+js/modules.js:486:        out('Mesh nodes online: ' + (GP.state.users.length - 1) + '<br>Interface: ' + esc((GP.deviceInfo || {}).network || '—') + '<br>Signal: strong');
+js/views2.js:168:    const d = GP.deviceInfo || {};

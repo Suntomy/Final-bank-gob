@@ -1,0 +1,14 @@
+--- all js syntax OK ---
+    72 index.html
+   452 css/styles.css
+   337 js/auth.js
+   551 js/core.js
+   194 js/main.js
+   949 js/modules.js
+   116 js/notify.js
+   834 js/views.js
+   462 js/views2.js
+   135 sw.js
+    78 manifest.json
+  4180 total
+4.2M	.

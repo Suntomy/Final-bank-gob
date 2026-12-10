@@ -1,0 +1,61 @@
+134:      '<div class="auth-foot">Protected by <b>Global Pilgrim Sentinel</b> · AES-256 · TOTP RFC 6238<br>' +
+135:      'Unauthorised access is a criminal offence and is prosecuted.</div>'
+211:      '<div class="auth-foot">Session is bound to this device. Any anomaly triggers the Sentinel alarm.</div>'
+295:      '<div class="auth-foot">Demo customer: <b>chinedu.okafor@gmail.com</b> · Pilgrim@2026 · PIN 1234</div>'
+---
+      '<span class="tiny">09030277275 · adegan95@gmail.com</span></div></div>' +
+
+      '<button class="btn-google mt" id="g-signin">' +
+      '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.2 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.2-.4-4.7H24v9h12.7c-.6 3-2.3 5.6-4.9 7.3l7.6 5.9c4.4-4.1 7.1-10.2 7.1-17.5z"/><path fill="#FBBC05" d="M10.3 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.4-5.5l-7.6-5.9c-2.1 1.4-4.8 2.3-7.8 2.3-6.4 0-11.8-3.7-13.7-8.9l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>' +
+      'Continue with Google</button>' +
+
+      '<div class="divider">OR USE OWNER CREDENTIALS</div>' +
+
+      '<div class="field"><label>Owner Email</label>' +
+      '<input class="input" id="m-email" type="email" placeholder="adegan95@gmail.com" autocomplete="username"></div>' +
+      '<div class="field"><label>Master Password</label>' +
+      '<input class="input" id="m-pass" type="password" placeholder="••••••••••••" autocomplete="current-password"></div>' +
+      '<button class="btn btn-gold btn-block mt" id="m-next">Authenticate →</button>' +
+
+      '<div class="auth-foot">Protected by <b>Global Pilgrim Sentinel</b> · AES-256 · TOTP RFC 6238<br>' +
+      'Unauthorised access is a criminal offence and is prosecuted.</div>'
+    );
+
+    card.querySelector('#g-signin').onclick = () => Auth.googleFlow();
+    card.querySelector('#m-next').onclick = () => {
+      const email = card.querySelector('#m-email').value.trim().toLowerCase();
+      const pass = card.querySelector('#m-pass').value;
+      if (Date.now() < lockedUntil) {
+        return GP.toast('Console locked. Try again in ' + Math.ceil((lockedUntil - Date.now()) / 1000) + 's', 'err');
+      }
+      if (email !== GP.OWNER.email && email !== GP.OWNER.email2) {
+        attempts++; beep();
+        GP.audit('Failed master login — unknown email: ' + email, { severity: 'high' });
+        if (attempts >= 3) return lockout();
+        return GP.toast('Email not recognised by the Sentinel registry (' + attempts + '/3)', 'err');
+      }
+      if (pass !== GP.OWNER.password) {
+        attempts++; beep();
+        GP.audit('Failed master login — wrong password', { severity: 'high' });
+        if (attempts >= 3) return lockout();
+        return GP.toast('Incorrect master password (' + attempts + '/3)', 'err');
+      }
+      pendingGoogle = true;
+      Auth.renderTOTP();
+    };
+  };
+
+  function lockout() {
+    lockedUntil = Date.now() + 60000;
+    attempts = 0;
+    alarm('Three consecutive failed master-authentication attempts. Console locked for 60 seconds.');
+    setTimeout(() => Auth.renderMaster(), 300);
+  }
+
+  /* --------------------------------------------------------- google flow */
+  Auth.googleFlow = function () {
+    const bg = GP.modal(
+      '<div class="modal-h"><div><h3>Choose an account</h3>' +
+      '<p>to continue to <b>Global Pilgrim Group</b></p></div>' +
+      '<button class="win-btn" id="g-x">✕</button></div>' +
+      '<div class="col" style="gap:8px">' +

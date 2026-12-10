@@ -1,0 +1,16 @@
+wrote assets/icon-192.png 192
+wrote assets/icon-512.png 512
+wrote assets/icon-180.png 180
+wrote assets/icon-maskable-512.png 512
+wrote assets/favicon-32.png 32
+total 1480
+drwxr-xr-x  2 root root   4096 Dec 10 22:41 .
+drwxr-xr-x 11 user user   4096 Dec 10 22:40 ..
+-rw-r--r--  1 root root   2433 Dec 10 22:41 favicon-32.png
+-rw-r--r--  1 root root  24178 Dec 10 22:40 icon-180.png
+-rw-r--r--  1 root root  26411 Dec 10 22:40 icon-192.png
+-rw-r--r--  1 root root  82141 Dec 10 22:40 icon-512.png
+-rw-r--r--  1 root root  74410 Dec 10 22:41 icon-maskable-512.png
+-rw-r--r--  1 root root 541881 Dec 10 22:37 owner-portrait-2.jpg
+-rw-r--r--  1 root root 470539 Dec 10 22:37 owner-portrait.jpg
+-rw-r--r--  1 root root 267461 Dec 10 22:37 owner-tin.jpg
